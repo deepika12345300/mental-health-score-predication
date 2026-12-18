@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MindCare AI — Mental Health Score Prediction</title>
+<meta name="description" content="AI-powered mental health score prediction for students, based on daily habits." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+<link rel="stylesheet" href="style.css?v=2" />
+</head>
+<body>
+
+<!-- ============ NAVBAR ============ -->
+<header class="nav">
+  <div class="container nav-inner">
+    <a href="#home" class="logo"><span class="logo-mark"><i class="fa-solid fa-brain"></i></span>MindCare <b>AI</b></a>
+    <nav id="nav-links" class="nav-links" aria-label="Main">
+      <a href="#home" class="active">Home</a>
+      <a href="#about">About</a>
+      <a href="#assessment">Assessment</a>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="#assessment" class="btn btn-sm btn-primary nav-cta">Start Assessment</a>
+    <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+  </div>
+</header>
+
+<main>
+<!-- ============ HERO ============ -->
+<section id="home" class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="pill"><i class="fa-solid fa-sparkles"></i> AI-powered wellness insights</span>
+      <h1>Understand Your Mind, <span class="grad">Improve Your Wellbeing</span></h1>
+      <p>MindCare AI uses a machine learning model trained on student lifestyle data to estimate your mental health score from 0 to 10, based on your sleep, screen time, study, activity and stress.</p>
+      <div class="hero-cta">
+        <a href="#assessment" class="btn btn-primary">Start Assessment <i class="fa-solid fa-arrow-right"></i></a>
+        <a href="#about" class="btn btn-ghost">Learn More</a>
+      </div>
+      <ul class="hero-stats">
+        <li><b>12</b><span>inputs analysed</span></li>
+        <li><b>0–10</b><span>score scale</span></li>
+        <li><b>~1 min</b><span>to complete</span></li>
+      </ul>
+    </div>
+
+    <!-- Illustration: pure CSS/SVG orb with floating wellness chips -->
+    <div class="hero-art" aria-hidden="true">
+      <div class="orb"></div>
+      <div class="glass main-card">
+        <svg viewBox="0 0 120 70" class="wave"><path d="M0 45 C15 10,30 10,45 38 S75 65,90 30 S110 20,120 35" fill="none" stroke="url(#wg)" stroke-width="4" stroke-linecap="round"/><defs><linearGradient id="wg"><stop offset="0" stop-color="#6C4AB6"/><stop offset="1" stop-color="#F4A7C5"/></linearGradient></defs></svg>
+        <div class="mc-row"><span>Wellbeing score</span><b>8.2</b></div>
+        <div class="bar"><i style="width:82%"></i></div>
+        <small>Sample preview</small>
+      </div>
+      <div class="glass chip c1"><i class="fa-solid fa-moon"></i> Sleep</div>
+      <div class="glass chip c2"><i class="fa-solid fa-heart-pulse"></i> Stress</div>
+      <div class="glass chip c3"><i class="fa-solid fa-person-running"></i> Activity</div>
+      <div class="glass chip c4"><i class="fa-solid fa-mobile-screen"></i> Screen time</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section id="about" class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="pill pill-soft">About the system</span>
+      <h2>How MindCare AI works</h2>
+      <p>You answer a short questionnaire, our FastAPI backend passes your answers to a trained regression model, and you get a score with clear insights, all in seconds.</p>
+    </div>
+    <div class="cards-3">
+      <article class="card feature">
+        <div class="icon"><i class="fa-solid fa-clipboard-list"></i></div>
+        <h3>Smart Assessment</h3>
+        <p>A guided form covering profile, digital habits, study, activity, sleep and stress, with instant validation.</p>
+      </article>
+      <article class="card feature">
+        <div class="icon"><i class="fa-solid fa-microchip"></i></div>
+        <h3>AI-Powered Prediction</h3>
+        <p>Your answers are sent to a machine learning model through a REST API, which returns a predicted score from 0 to 10.</p>
+      </article>
+      <article class="card feature">
+        <div class="icon"><i class="fa-solid fa-lightbulb"></i></div>
+        <h3>Personalized Insights</h3>
+        <p>See where you stand and get practical suggestions based on your own habits, visualised on a dashboard.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ASSESSMENT ============ -->
+<section id="assessment" class="section alt">
+  <div class="container">
+    <div class="section-head">
+      <span class="pill pill-soft">Assessment</span>
+      <h2>Take your mental wellness check</h2>
+      <p>All fields are required. Your answers are used only to compute your score.</p>
+    </div>
+
+    <form id="predict-form" class="card form-card" novalidate>
+      <div class="progress"><div id="progress-bar"></div></div>
+      <p class="progress-text" id="progress-text">0 of 12 answered</p>
+
+      <fieldset>
+        <legend><i class="fa-solid fa-user"></i> Profile</legend>
+        <div class="grid g3">
+          <div class="field"><label for="age">Age</label>
+            <input type="number" id="age" name="age" min="10" max="100" step="1" placeholder="e.g. 21" required />
+            <span class="err"></span></div>
+          <div class="field"><label for="gender">Gender</label>
+            <select id="gender" name="gender" required><option value="" disabled selected hidden>Select</option><option>Male</option><option>Female</option></select>
+            <span class="err"></span></div>
+          <div class="field"><label for="country">Country</label>
+            <input type="text" id="country" name="country" list="countries" placeholder="e.g. India" autocomplete="off" required />
+            <datalist id="countries"><option value="India"><option value="USA"><option value="Canada"><option value="Australia"><option value="UK"><option value="Germany"><option value="Mexico"><option value="Turkey"><option value="France"></datalist>
+            <span class="err"></span></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><i class="fa-solid fa-graduation-cap"></i> Academics &amp; digital habits</legend>
+        <div class="grid g2">
+          <div class="field"><label for="academic_level">Academic level</label>
+            <select id="academic_level" name="academic_level" required><option value="" disabled selected hidden>Select</option><option>High School</option><option>Undergraduate</option><option>Graduate</option></select>
+            <span class="err"></span></div>
+          <div class="field"><label for="most_used_platform">Most-used platform</label>
+            <select id="most_used_platform" name="most_used_platform" required><option value="" disabled selected hidden>Select</option>
+              <option>Facebook</option><option>Instagram</option><option>Snapchat</option><option>Twitter</option><option>YouTube</option><option>TikTok</option><option>LinkedIn</option><option>LINE</option><option>KakaoTalk</option><option>VKontakte</option><option>WhatsApp</option><option>WeChat</option></select>
+            <span class="err"></span></div>
+          <div class="field"><label for="purpose_of_use">Primary purpose of use</label>
+            <select id="purpose_of_use" name="purpose_of_use" required><option value="" disabled selected hidden>Select</option><option>Networking</option><option>Education</option><option>Entertainment</option><option>News</option></select>
+            <span class="err"></span></div>
+          <div class="field"><label for="daily_unlocks">Daily phone unlocks</label>
+            <input type="number" id="daily_unlocks" name="daily_unlocks" min="0" step="1" placeholder="e.g. 60" required />
+            <span class="err"></span></div>
+          <div class="field"><label for="avg_daily_usage_hours">Average daily screen time</label>
+            <div class="unit"><input type="number" id="avg_daily_usage_hours" name="avg_daily_usage_hours" min="0" max="24" step="0.1" placeholder="0.0" required /><em>hrs</em></div>
+            <span class="err"></span></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><i class="fa-solid fa-spa"></i> Lifestyle &amp; stress</legend>
+        <div class="grid g3">
+          <div class="field"><label for="study_hours">Study hours per day</label>
+            <div class="unit"><input type="number" id="study_hours" name="study_hours" min="0" max="24" step="0.1" placeholder="0.0" required /><em>hrs</em></div>
+            <span class="err"></span></div>
+          <div class="field"><label for="physical_activity_hours">Physical activity per day</label>
+            <div class="unit"><input type="number" id="physical_activity_hours" name="physical_activity_hours" min="0" max="24" step="0.1" placeholder="0.0" required /><em>hrs</em></div>
+            <span class="err"></span></div>
+          <div class="field"><label for="sleep_hours_per_night">Sleep per night</label>
+            <div class="unit"><input type="number" id="sleep_hours_per_night" name="sleep_hours_per_night" min="0" max="24" step="0.1" placeholder="0.0" required /><em>hrs</em></div>
+            <span class="err"></span></div>
+        </div>
+        <div class="field stress">
+          <span class="label">Perceived stress level</span>
+          <div class="seg" id="stress-group" role="radiogroup" aria-label="Stress level">
+            <button type="button" class="seg-btn" data-value="Low" data-tone="low"><i class="fa-regular fa-face-smile"></i> Low</button>
+            <button type="button" class="seg-btn" data-value="Medium" data-tone="mid"><i class="fa-regular fa-face-meh"></i> Medium</button>
+            <button type="button" class="seg-btn" data-value="High" data-tone="high"><i class="fa-regular fa-face-frown"></i> High</button>
+            <button type="button" class="seg-btn" data-value="Very High" data-tone="vhigh"><i class="fa-regular fa-face-tired"></i> Very High</button>
+          </div>
+          <input type="hidden" id="stress_level" name="stress_level" />
+          <span class="err"></span>
+        </div>
+      </fieldset>
+
+      <button type="submit" class="btn btn-primary btn-block" id="submit-btn">
+        <span class="lbl"><i class="fa-solid fa-wand-magic-sparkles"></i> Predict my score</span><span class="spin" aria-hidden="true"></span>
+      </button>
+      <p class="wake" id="wake-note" hidden><i class="fa-solid fa-hourglass-half"></i> The server may be waking up, this can take up to a minute on the first request.</p>
+    </form>
+  </div>
+</section>
+
+<!-- ============ RESULT ============ -->
+<section id="result" class="section" hidden>
+  <div class="container">
+    <div class="section-head">
+      <span class="pill pill-soft">Your result</span>
+      <h2>Your predicted mental health score</h2>
+    </div>
+    <div class="result-grid">
+      <div class="card result-score">
+        <div class="ring-wrap">
+          <svg viewBox="0 0 200 200" class="ring" aria-hidden="true"><circle class="r-track" cx="100" cy="100" r="84"/><circle class="r-fill" id="ring-fill" cx="100" cy="100" r="84"/></svg>
+          <div class="ring-center"><span id="score-num">0.0</span><small>out of 10</small></div>
+        </div>
+        <h3 id="score-band">—</h3>
+        <p id="score-text"></p>
+      </div>
+      <div class="card result-insights">
+        <h3><i class="fa-solid fa-lightbulb"></i> Insights from your answers</h3>
+        <ul id="insights" class="insights"></ul>
+        <p class="disclaimer"><i class="fa-solid fa-circle-info"></i> This prediction is generated by a machine learning model for educational purposes. It is <b>not a medical diagnosis</b>. If you are struggling, please speak with a qualified professional or someone you trust.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DASHBOARD ============ -->
+<section id="dashboard" class="section alt">
+  <div class="container">
+    <div class="section-head">
+      <span class="pill pill-soft">Dashboard</span>
+      <h2>Your wellness analytics</h2>
+      <p>Charts are built from the answers and score of your latest assessment.</p>
+    </div>
+
+    <div class="empty card" id="dash-empty"><i class="fa-solid fa-chart-pie"></i><h3>No assessment yet</h3><p>Complete the assessment to see your analytics here.</p><a href="#assessment" class="btn btn-primary btn-sm">Start Assessment</a></div>
+
+    <div id="dash-content" hidden>
+      <div class="stat-grid">
+        <div class="card stat"><i class="fa-solid fa-gauge-high"></i><span>Predicted score</span><b id="st-score">–</b></div>
+        <div class="card stat"><i class="fa-solid fa-moon"></i><span>Sleep / night</span><b id="st-sleep">–</b></div>
+        <div class="card stat"><i class="fa-solid fa-mobile-screen"></i><span>Screen time / day</span><b id="st-screen">–</b></div>
+        <div class="card stat"><i class="fa-solid fa-heart-pulse"></i><span>Stress level</span><b id="st-stress">–</b></div>
+      </div>
+      <div class="chart-grid">
+        <div class="card chart-card"><h3>Score overview</h3><div class="chart-box sm"><canvas id="chart-score"></canvas></div></div>
+        <div class="card chart-card"><h3>Your daily hours</h3><div class="chart-box"><canvas id="chart-hours"></canvas></div></div>
+        <div class="card chart-card wide"><h3>Predictions on this device</h3>
+          <p class="note">The backend does not store history, so these are kept only in your browser.</p>
+          <div class="chart-box"><canvas id="chart-history"></canvas></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer id="contact" class="footer">
+  <div class="container foot-grid">
+    <div>
+      <a href="#home" class="logo light"><span class="logo-mark"><i class="fa-solid fa-brain"></i></span>MindCare <b>AI</b></a>
+      <p>A final-year engineering project that predicts a student mental health score from daily habits using machine learning and FastAPI.</p>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <!-- TODO: replace with your own details -->
+        <li><i class="fa-solid fa-envelope"></i>shakyadeepika792@gmail.com</li>
+        <li><i class="fa-brands fa-github"></i> github.com/deepika12345300</li>
+        <li><i class="fa-brands fa-linkedin"></i> linkedin.com/in/your-name</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Privacy</h4>
+      <p>Your answers are sent to the prediction API only to compute your score. This tool is not a medical device and does not provide diagnosis or treatment.</p>
+    </div>
+  </div>
+  <div class="container copy">© <span id="year"></span> MindCare AI. All rights reserved.</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="script.js?v=2"></script>
+</body>
+</html>
