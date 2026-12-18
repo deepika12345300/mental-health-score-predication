@@ -1,4 +1,4 @@
-
+(() => {
   "use strict";
 
   // Change this to your own deployed backend URL.
