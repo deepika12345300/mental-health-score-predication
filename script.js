@@ -1,21 +1,8 @@
-/* =====================================================================
-   MindCare AI — frontend logic (Vanilla JS)
-   Backend contract (FastAPI):
-     POST {API_BASE}/predict
-     Request JSON : age, gender, country, academic_level, most_used_platform,
-                    purpose_of_use, avg_daily_usage_hours, daily_unlocks,
-                    study_hours, physical_activity_hours, sleep_hours_per_night,
-                    stress_level
-     Response JSON: { predicted_mental_health_score: number }
-     422 errors   : { detail: [ { loc: [..., field], msg } ] }
-   The backend is stateless (no history endpoint), so history is kept
-   in this browser's localStorage only.
-   ===================================================================== */
-(() => {
+
   "use strict";
 
   // Change this to your own deployed backend URL.
-  const API_BASE = "http://127.0.0.1:8000";
+  const API_BASE = "https://mental-health-score-predication-1.onrender.com";
   const HISTORY_KEY = "mindcare_history";
   const RING_LEN = 528; // 2 * PI * 84
 
